@@ -3,21 +3,18 @@
 let
   ps = pkgs.python3Packages;
   oelint-parser = import ./oelint-parser.nix { inherit lib pkgs; };
-  # Rebuild oelint-data against our parser too, otherwise the nixpkgs
-  # oelint-data drags in its own oelint-parser and the closure ends up with
-  # two versions (pythonCatchConflictsPhase fails).
-  oelint-data = ps.oelint-data.override { inherit oelint-parser; };
+  oelint-data = import ./oelint-data.nix { inherit lib pkgs; };
 in
 ps.buildPythonApplication (finalAttrs: {
   pname = "oelint-adv";
-  version = "9.11.2";
+  version = "9.15.2";
   pyproject = true;
 
   src = pkgs.fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-adv";
     tag = finalAttrs.version;
-    hash = "sha256-iV/AOn8qy9e5z5PLbeZeeMfipKJ3ezOv61SXBT0iLeI=";
+    hash = "sha256-nbGcGZVruSrp83C6Px5ywozw9XAPUyE1M8zkR3CKc/A=";
   };
 
   postPatch = ''
